@@ -1,0 +1,59 @@
+{
+  "eos_id": "eos8zvb",
+  "slug": "pymolgen",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "partial",
+  "caveat": "Nothing was trained. The file lists the 16,310 fragments the generator builds with, not the ChEMBL molecules they come from. The last one, CF3, seems added by hand: its counts are a copy of those of CH3.",
+  "licence_note": "The fragments and the bond counts come from ChEMBL, so the ChEMBL terms are recorded. The authors' repository is MIT and the paper is CC BY.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "pymolgen-chembl-fragments",
+      "status": "stored",
+      "dataset_role": "fragment-library",
+      "dataset": "PyMolGen fragment database, cut from about 2.3 million ChEMBL compounds (release not stated)",
+      "file": "data/fragments.csv",
+      "n_rows": 16310,
+      "label_type": "none",
+      "n_unparseable_smiles": 94,
+      "source": "https://raw.githubusercontent.com/HirstGroup/PyMolGen/3fdfbbf07bb4dfa67ca072222509bd9d7dd720f8/datasets/chembl/fragments_30_50k_co_10_l5_5_sorted_filter_copy.sdf",
+      "dataset_url": "https://github.com/HirstGroup/PyMolGen/tree/3fdfbbf07bb4dfa67ca072222509bd9d7dd720f8/datasets/chembl",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "reason": "The generator adds these fragments, one at a time, to a fragment of the input molecule.",
+      "evidence": "generate_analogues.py opens the four files in model/checkpoints/chembl (ersilia-os/eos8zvb at 359d6cb28c); all four are identical to the authors' files. The stored rows are the same structures as the 16,310 records of the SDF file, in the same order. Paper (10.1021/acs.jcim.6c00689, PMC13471430): 16,309 fragments from 2.3 million compounds.",
+      "confidence": "high",
+      "note": "Row order is the fragment number used by the model, starting at 0. Hydrogens are written out, and a missing hydrogen marks where a bond can be made, so 94 fragments can only be read by RDKit (2024.09.6) without its chemical checks. The authors removed fragments seen fewer than 5 times in a batch of compounds, and complex or reactive ones; the longer list was not published. The authors' own test files are named after ChEMBL 30.",
+      "training_subset": "full",
+      "data_match": "exact"
+    },
+    {
+      "name": "pymolgen-bond-counts",
+      "status": "pointer",
+      "dataset_role": "fragment-library",
+      "dataset": "Number of times each pair of fragments is bonded in the same ChEMBL compounds (bond_frequencies file)",
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "Table of 42,251 attachment points and their partners (5.9 MB), shipped in model/checkpoints/chembl. It holds counts, not molecules.",
+      "dataset_url": "https://raw.githubusercontent.com/HirstGroup/PyMolGen/3fdfbbf07bb4dfa67ca072222509bd9d7dd720f8/datasets/chembl/bond_frequencies_30_50k_co_10_l5_5_sorted_filter_copy.txt",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "extend_molecule_random in pymolgen/fragment_molecule_builder.py draws each new fragment with these counts as weights. The shipped file is identical to the authors'.",
+      "confidence": "high",
+      "note": "The CF3 entry (fragment 16309) is a copy of the CH3 entry (fragment 1): the same 10,933 partners with the same counts. The fourth shipped file (fragment_database) only holds attachment points, atom numbering and weights computed from the fragments.",
+      "training_subset": "none",
+      "data_match": "none"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest and provenance tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-29"
+  }
+}
